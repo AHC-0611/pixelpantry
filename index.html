@@ -8,6 +8,7 @@
 <link rel="icon" href="images/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="images/favicon-16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="images/favicon.png">
+<script src="pp-sync.js" data-game="pantry" data-ui="0"></script>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -159,6 +160,32 @@ button{font:inherit;cursor:pointer}
 .usebtn{margin-top:12px;width:100%;font-family:'Press Start 2P',monospace;font-size:10px;padding:12px;background:var(--accent);
   color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000}
 .usebtn.using{background:#4caf50}
+.acctbtn{font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;background:var(--panel);border:3px solid #fff;padding:14px 14px;box-shadow:5px 5px 0 #000;transition:transform .12s;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acctbtn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--accent)}
+.acctbtn.in{border-color:#4caf50}
+.abox{width:min(520px,100%)}
+.abox p{font-size:11px;line-height:1.7;color:#c4c2d8;margin-bottom:12px}
+.atabs{display:flex;gap:6px;margin-bottom:16px}
+.atabs button{flex:1;background:var(--panel2);border:2px solid #3a3766;color:var(--dim);font-size:10px;padding:9px}
+.atabs button.sel{border-color:var(--accent);color:#fff}
+.abox label{display:block;font-size:10px;color:var(--dim);margin:0 0 6px}
+.abox input{width:100%;background:#000;border:2px solid #3a3766;color:#fff;font:inherit;font-size:14px;padding:10px;margin-bottom:12px}
+.abox input.code{text-transform:uppercase;letter-spacing:4px;font-family:'Press Start 2P',monospace;font-size:13px}
+.abtn{width:100%;font-family:'Press Start 2P',monospace;font-size:11px;padding:13px;background:var(--accent);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000}
+.abtn.red{background:#e8344e;color:#fff}
+.amsg{min-height:1.4em;font-size:11px;margin-top:10px;color:#ff8a9a}
+.codebig{font-family:'Press Start 2P',monospace;font-size:clamp(18px,5vw,26px);color:var(--gold);background:#000;border:3px dashed var(--gold);text-align:center;padding:18px 8px;letter-spacing:4px;margin:10px 0}
+.warn{background:#3a1420;border:2px solid #e8344e;padding:10px;font-size:10px;line-height:1.7;color:#ffc0c8;margin-bottom:12px}
+.bbox,.hbox{width:min(600px,100%);border-color:var(--gold)}
+.bbox p{font-size:12px;line-height:1.8;color:#e0def0;margin-bottom:12px}
+.bbox .nx{color:#7fe3ff;font-weight:bold;word-break:break-all}
+.brow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.sbtn{font-family:'Press Start 2P',monospace;font-size:9px;padding:10px 12px;background:var(--gold);color:#000;border:2px solid #000;box-shadow:3px 3px 0 #000}
+.sbtn.alt{background:#fff}
+.steps{padding-left:22px;font-size:12px;line-height:1.75;color:#e0def0}
+.steps li{margin-bottom:10px}.steps b{color:var(--gold)}
+.steps code{white-space:nowrap;font-family:'Press Start 2P',monospace;font-size:10px;color:var(--gold);background:#000;padding:2px 6px}
+.helplink{background:none;border:none;color:var(--dim);font-size:10px;text-decoration:underline;margin-top:14px;display:block}
 .questbtn{position:relative;font-family:'Press Start 2P',monospace;font-size:11px;color:#000;background:var(--accent);border:3px solid #000;
   padding:14px 16px;box-shadow:5px 5px 0 #000;transition:transform .12s}
 .questbtn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
@@ -239,6 +266,7 @@ footer{text-align:center;margin-top:60px;font-size:10px;color:#55537a}
       <img id="logo" src="images/logo.png" alt="Pixel Pantry">
       <small>GRAB WHATEVER YOU'RE HUNGRY FOR</small>
     </a>
+    <button class="acctbtn" id="openAcct" aria-label="Account">☁ LOG IN</button>
     <button class="questbtn" id="openQuests" aria-label="Open quests">📜 QUESTS<span id="qbadge" hidden></span></button>
     <button class="player" id="openProfile" aria-label="Open your profile">
       <canvas id="miniAv" width="16" height="16"></canvas>
@@ -260,7 +288,7 @@ footer{text-align:center;margin-top:60px;font-size:10px;color:#55537a}
   </section>
 
   <main class="grid" id="games"></main>
-  <footer>MORE GAMES COMING SOON</footer>
+  <footer>MORE GAMES COMING SOON · <button class="helplink" style="display:inline;margin:0" data-open="help">HOW LOGINS WORK</button> · <button class="helplink" style="display:inline;margin:0" data-open="block">IF THIS SITE GETS BLOCKED</button></footer>
 </div>
 
 <!-- profile -->
@@ -316,6 +344,38 @@ footer{text-align:center;margin-top:60px;font-size:10px;color:#55537a}
 <!-- achievements -->
 <div class="modal" id="mAch">
   <div class="box"><h2><span id="achTitle">ACHIEVEMENTS</span><button class="x" data-close>X</button></h2><div id="achList"></div></div>
+</div>
+
+<!-- account -->
+<div class="modal" id="mAcct">
+  <div class="box abox"><h2>☁ PIXEL PANTRY ACCOUNT <button class="x" data-close>X</button></h2>
+    <div id="acctBody"></div></div>
+</div>
+
+<!-- blocked notice -->
+<div class="modal" id="mBlock">
+  <div class="box bbox"><h2>HELLO PLAYER! <button class="x" data-close>X</button></h2>
+    <p>If Pixel Pantry gets blocked, the next one will be at this link:<br><span class="nx" id="blkNext"></span></p>
+    <p>If <b id="blkV2">v2</b> gets blocked, try <b id="blkV3">v3</b>, and so on.</p>
+    <p><b>To keep your stuff:</b> make an account (or log in). Everything saves to it by itself. When you open a new version, press <b>☁ LOG IN</b>, type your username and your 8-character code, and all your progress comes back.</p>
+    <div class="brow"><button class="sbtn alt" data-open="help">HOW LOGINS WORK</button><button class="sbtn alt" id="blkAcct" data-open="acct">SIGN UP / LOG IN</button><button class="sbtn" data-close>PLAY</button></div>
+  </div>
+</div>
+
+<!-- how logins work -->
+<div class="modal" id="mHelp">
+  <div class="box hbox"><h2>❓ HOW LOGINS WORK <button class="x" data-close>X</button></h2>
+    <ol class="steps">
+      <li><b>Make an account.</b> Press <b>☁ LOG IN</b> at the top, then <b>SIGN UP</b>. Pick a username: 3 to 14 letters, numbers or _. Don't use your real name.</li>
+      <li><b>Save your login code.</b> You get an 8-character code that looks like <code>K7M2-QX9P</code>. Write it down or screenshot it. You need your username <i>and</i> this code to log in. There's no email, so if you lose the code, nobody can get it back.</li>
+      <li><b>Everything saves by itself.</b> Your level, XP, quests, codes, badges and character on Pixel Pantry, plus your progress in every game: Test Subject, Reel Luck, Mega Worm, Fusion Bowl and Calcium King. It saves every few seconds and when you leave.</li>
+      <li><b>Playing games.</b> Press <b>PLAY</b> on a game here and you're already logged in inside it. If you open a game some other way, press the little <b>🫙 Log in</b> button in its bottom-left corner.</li>
+      <li><b>On a new computer, phone or version</b> (like v2 or v3): press <b>☁ LOG IN</b>, type your username and code, and all your stuff comes back.</li>
+      <li><b>Done on a shared computer?</b> Press <b>☁ your name</b> and then <b>LOG OUT</b>. Your progress leaves that computer but stays safe in your account.</li>
+      <li><b>Keep your code secret.</b> Anyone with your username and code can play as you.</li>
+    </ol>
+    <div class="brow"><button class="sbtn alt" data-open="acct">SIGN UP / LOG IN</button><button class="sbtn" data-close>GOT IT</button></div>
+  </div>
 </div>
 
 <!-- quests -->
@@ -602,7 +662,7 @@ function launch(g,x,y){
   else if(S.lastPlayDay[g.id]!==today)addXP(XP.play,`Played ${g.name}`);
   S.lastPlayDay[g.id]=today;save();
   burst(x,y,g.color,40);
-  setTimeout(()=>location.href=g.url,550);
+  setTimeout(()=>location.href=window.PP?PP.link(g.url):g.url,550);
 }
 
 // =====================================================================
@@ -760,7 +820,58 @@ document.getElementById("questList").addEventListener("click",e=>{
   if(cp){const t=cp.dataset.copy;try{navigator.clipboard.writeText(t).then(()=>{cp.textContent="COPIED!";setTimeout(()=>cp.textContent="COPY",1200)})}catch(err){}}
 });
 
-function startSite(){renderCards();updateHud();setTimeout(()=>{daily();checkAwards()},700)}
+// =====================================================================
+//  ACCOUNTS (pp-sync.js does the saving; this is the window)
+// =====================================================================
+let acctTab="signup",newCode=null;
+const fmtCode=c=>c.slice(0,4)+"-"+c.slice(4);
+function acctButton(){const b=document.getElementById("openAcct");if(!window.PP){b.hidden=true;return}
+  b.classList.toggle("in",PP.status==="in");b.textContent=PP.status==="in"?"☁ "+PP.user:PP.status==="checking"?"☁ …":"☁ LOG IN"}
+function renderAcct(){const A=document.getElementById("acctBody");if(!window.PP){A.innerHTML="<p>Accounts aren't available right now.</p>";return}
+  if(newCode){A.innerHTML=`<p>Account made! This is your <b>login code</b>. You need it with your username to log in on another device.</p>
+    <div class="codebig">${fmtCode(newCode)}</div>
+    <div class="warn">⚠ WRITE IT DOWN OR SCREENSHOT IT. Nobody, not even the Pixel Pantry, can show it to you again. Don't share it: anyone with it can play as you.</div>
+    <button class="abtn" data-a="copy" style="margin-bottom:10px;background:#fff">COPY CODE</button><button class="abtn" data-a="done">I SAVED MY CODE</button>`;return}
+  if(PP.status==="in"){A.innerHTML=`<p>Logged in as <b style="color:var(--accent)">${PP.user}</b>.</p>
+    <p>Your level, quests, badges, character and progress in every game save to your account automatically. On another device, log in with your username and code to get it all back.</p>
+    <button class="abtn red" data-a="logout">LOG OUT</button><div class="amsg"></div>`;return}
+  A.innerHTML=`<div class="atabs"><button data-t="signup" class="${acctTab==="signup"?"sel":""}">SIGN UP</button><button data-t="login" class="${acctTab==="login"?"sel":""}">LOG IN</button></div>`+
+   (acctTab==="signup"?`<p>Make an account to keep your progress from every game, on any device. No email needed.</p>
+    <label>PICK A USERNAME (3–14 LETTERS, NUMBERS OR _)</label><input id="aUser" maxlength="14" autocomplete="username" spellcheck="false">
+    <button class="abtn" data-a="signup">CREATE ACCOUNT</button><div class="amsg"></div><button class="helplink" data-open="help">❓ How do logins work?</button>`
+   :`<p>Log in to get your progress back.</p>
+    <label>USERNAME</label><input id="aUser" maxlength="14" autocomplete="username" spellcheck="false">
+    <label>8-CHARACTER LOGIN CODE</label><input id="aCode" class="code" maxlength="9" autocomplete="current-password" placeholder="XXXX-XXXX" spellcheck="false">
+    <button class="abtn" data-a="login">LOG IN</button><div class="amsg"></div><button class="helplink" data-open="help">❓ How do logins work?</button>`);
+}
+document.getElementById("openAcct").onclick=()=>{renderAcct();document.getElementById("mAcct").classList.add("open")};
+document.getElementById("acctBody").addEventListener("click",e=>{
+  const t=e.target.closest("[data-t]");if(t){acctTab=t.dataset.t;renderAcct();return}
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,msg=document.querySelector("#acctBody .amsg"),say=(x,ok)=>{if(msg){msg.textContent=x;msg.style.color=ok?"#8fe86a":"#ff8a9a"}};
+  if(a==="signup"){const u=document.getElementById("aUser").value.trim();
+    if(!/^[A-Za-z0-9_]{3,14}$/.test(u)){say("Usernames are 3 to 14 letters, numbers or _");return}
+    say("Making your account…",1);b.disabled=true;
+    PP.signup(u).then(code=>{newCode=code;if(!S.name||S.name==="PLAYER"){S.name=u.toUpperCase().slice(0,14);save();updateHud()}renderAcct();burst(innerWidth/2,innerHeight/2,"#ffcc33",60)}).catch(err=>{say(err.message);b.disabled=false})}
+  if(a==="login"){const u=document.getElementById("aUser").value.trim(),c=document.getElementById("aCode").value;
+    say("Logging in…",1);b.disabled=true;PP.login(u,c).then(()=>say("Logged in! Loading your progress…",1)).catch(err=>{say(err.message);b.disabled=false})}
+  if(a==="copy"){try{navigator.clipboard.writeText(fmtCode(newCode));b.textContent="COPIED!"}catch(err){}}
+  if(a==="done"){newCode=null;renderAcct();toast("☁ ACCOUNT READY","Your progress now saves to your account")}
+  if(a==="logout"){say("Saving and logging out…",1);PP.logout()}
+});
+document.getElementById("acctBody").addEventListener("keydown",e=>{if(e.key==="Enter"){const b=document.querySelector("#acctBody [data-a=signup],#acctBody [data-a=login]");if(b)b.click()}});
+if(window.PP)PP.onChange(()=>{acctButton();if(document.getElementById("mAcct").classList.contains("open")&&!newCode)renderAcct()});
+acctButton();
+
+// ---------- blocked notice (same idea as Fusion Bowl: pixelpantry → pixelpantryv2 → v3...) ----------
+const PP_HOST=(()=>{const m=location.hostname.match(/^pixelpantry(?:v(\d+))?\.vercel\.app$/i);return{n:m&&m[1]?+m[1]:1}})();
+const ppURL=n=>"https://pixelpantry"+(n>1?"v"+n:"")+".vercel.app/";
+function showBlockNote(){document.getElementById("blkNext").textContent=ppURL(PP_HOST.n+1);document.getElementById("blkV2").textContent="v"+(PP_HOST.n+1);document.getElementById("blkV3").textContent="v"+(PP_HOST.n+2);
+  document.getElementById("blkAcct").hidden=!!(window.PP&&PP.status==="in");document.getElementById("mBlock").classList.add("open")}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(!o)return;document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open"));
+  const w=o.dataset.open;if(w==="help")document.getElementById("mHelp").classList.add("open");else if(w==="block")showBlockNote();else if(w==="acct"){renderAcct();document.getElementById("mAcct").classList.add("open")}});
+
+function startSite(){
+  try{if(!sessionStorage.getItem("pp_note")){sessionStorage.setItem("pp_note","1");setTimeout(showBlockNote,800)}}catch(e){}renderCards();updateHud();setTimeout(()=>{daily();checkAwards()},700)}
 updateHud();
 </script>
 </body>
