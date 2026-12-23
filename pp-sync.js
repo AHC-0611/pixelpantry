@@ -17,6 +17,25 @@
     megaworm: ['worm'], fusionbowl: ['gf-', 'fb'], calciumking: ['ck_']
   }[GAME] || [];
   var MAX_KEY = 400000;
+  // how the account buttons look and where they sit in each game, and which loading screen to wait for
+  var THEMES = {
+    testsubject: { pos: 'left:12px;bottom:12px', up: true, wait: '#loading', font: "600 13px Inter,'Segoe UI',system-ui,sans-serif",
+      btn: 'background:#ffffff;color:#18181d;border:1px solid #d6d6dc;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.18)', hub: 'border-color:#ff6a1a;color:#ff6a1a',
+      panel: 'background:#ffffff;color:#18181d;border:1px solid #d6d6dc;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)', input: 'background:#f4f4f6;color:#18181d;border:1px solid #d6d6dc;border-radius:8px', accent: '#ff6a1a' },
+    reelluck: { pos: 'left:50%;top:8px;transform:translateX(-50%)', up: false, wait: '#boot', font: "11px Silkscreen,'Pixelify Sans',monospace",
+      btn: 'background:#16213a;color:#ffffff;border:2px solid #5a6a8a;border-radius:3px;box-shadow:2px 2px 0 #000', hub: 'border-color:#ffcc33;color:#ffcc33',
+      panel: 'background:#16213a;color:#ffffff;border:2px solid #ffcc33;border-radius:3px;box-shadow:4px 4px 0 #000', input: 'background:#0b1224;color:#fff;border:2px solid #5a6a8a;border-radius:2px', accent: '#ffcc33' },
+    megaworm: { pos: 'right:12px;top:12px', up: false, wait: '', font: "700 13px system-ui,'Segoe UI',sans-serif",
+      btn: 'background:#5a3416;color:#ffffff;border:0;border-radius:999px;box-shadow:0 4px 0 #3a200c', hub: 'background:#ffd447;color:#1d1008;box-shadow:0 4px 0 #8a6a00',
+      panel: 'background:#fff8e6;color:#3a2410;border:3px solid #5a3416;border-radius:16px;box-shadow:0 6px 0 #3a200c', input: 'background:#ffffff;color:#3a2410;border:2px solid #5a3416;border-radius:10px', accent: '#5a3416' },
+    fusionbowl: { pos: 'left:10px;bottom:10px', up: true, wait: '#loading', font: "9px 'Press Start 2P',monospace",
+      btn: 'background:#000000;color:#ffffff;border:3px solid #ffffff;border-radius:0;box-shadow:4px 4px 0 #000', hub: 'border-color:#fcbc3c;color:#fcbc3c',
+      panel: 'background:#141a2e;color:#ffffff;border:4px solid #fcbc3c;border-radius:0;box-shadow:6px 6px 0 #000', input: 'background:#000;color:#fff;border:2px solid #555;border-radius:0', accent: '#fcbc3c' },
+    calciumking: { pos: 'left:10px;bottom:10px', up: true, wait: '', font: "700 11px 'Courier New',monospace",
+      btn: 'background:#1a0f1f;color:#efe9d2;border:2px solid #efe9d2;border-radius:0;box-shadow:3px 3px 0 #000;text-transform:uppercase;letter-spacing:1px', hub: 'border-color:#ff3b4e;color:#ff3b4e',
+      panel: 'background:#1a0f1f;color:#efe9d2;border:3px solid #efe9d2;border-radius:0;box-shadow:5px 5px 0 #000', input: 'background:#07040a;color:#efe9d2;border:2px solid #6e6552;border-radius:0', accent: '#ff3b4e' }
+  };
+  var TH = THEMES[GAME] || THEMES.fusionbowl;
   var UKEY = 'pp_user_' + GAME, TKEY = 'pp_ts_' + GAME;
 
   var LS = {
@@ -158,30 +177,34 @@
   function drawUI() {
     if (!SHOW_UI || !document.body) return;
     if (!box) {
-      box = el('div', 'position:fixed;left:10px;bottom:10px;z-index:2147483000;font:600 12px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;color:#eceaf6');
+      box = el('div', 'position:fixed;' + TH.pos + ';z-index:2147483001;font:' + TH.font + ';line-height:1.35');
+      box.id = 'pp-box';
+      setInterval(placeUI, 250);
       ['keydown', 'keyup', 'keypress', 'mousedown', 'pointerdown', 'click', 'wheel'].forEach(function (t) { box.addEventListener(t, function (e) { e.stopPropagation(); }); });
       document.body.appendChild(box);
     }
-    var pill = 'background:#15142a;border:2px solid #ffcc33;color:#fff;border-radius:8px;padding:0 10px;height:32px;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;box-shadow:3px 3px 0 #000;font:inherit;white-space:nowrap';
+    var pill = TH.btn + ';padding:0 12px;height:32px;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;font:inherit;white-space:nowrap;text-decoration:none';
+    var inp = TH.input + ';display:block;width:100%;box-sizing:border-box;margin-bottom:8px;padding:8px;font:inherit';
     var label = status === 'in' ? '🫙 ' + esc(user) + (lastSaved ? ' · saved' : '') : status === 'checking' ? '🫙 …' : status === 'offline' ? '🫙 offline' : '🫙 Log in';
-    var html = '<div style="display:flex;gap:6px;align-items:center"><a href="' + HUB + '" title="Back to all the games" style="' + pill + ';text-decoration:none;display:inline-block">⬅ Pixel Pantry</a>' +
+    var html = '<div style="display:flex;gap:6px;align-items:center;justify-content:' + (/right/.test(TH.pos) ? 'flex-end' : 'flex-start') + '"><a href="' + HUB + '" title="Back to all the games" style="' + pill + ';' + TH.hub + '">⬅ Pixel Pantry</a>' +
       '<button data-a="toggle" style="' + pill + '">' + label + '</button></div>';
     if (open) {
       var inner;
       if (status === 'in') {
-        inner = '<b style="color:#ffcc33">PIXEL PANTRY ACCOUNT</b><div style="margin:8px 0">Logged in as <b>' + esc(user) + '</b>.<br>Your progress in this game saves to your account.</div>' +
-          '<button data-a="save" style="' + pill + '">Save now</button> <button data-a="logout" style="' + pill + ';border-color:#e8344e">Log out</button>';
+        inner = '<b style="color:' + TH.accent + '">PIXEL PANTRY ACCOUNT</b><div style="margin:8px 0">Logged in as <b>' + esc(user) + '</b>.<br>Your progress in this game saves to your account.</div>' +
+          '<button data-a="save" style="' + pill + '">Save now</button> <button data-a="logout" style="' + pill + '">Log out</button>';
       } else {
-        inner = '<b style="color:#ffcc33">LOG IN TO PIXEL PANTRY</b><div style="margin:6px 0 8px;opacity:.8">Keep your progress on any device.</div>' +
-          '<input data-i="u" maxlength="14" placeholder="Username" autocomplete="username" style="display:block;width:100%;margin-bottom:6px;padding:7px;border-radius:6px;border:1px solid #444;background:#000;color:#fff;font:inherit">' +
-          '<input data-i="c" maxlength="9" placeholder="8-character code" autocomplete="current-password" style="display:block;width:100%;margin-bottom:8px;padding:7px;border-radius:6px;border:1px solid #444;background:#000;color:#fff;font:inherit;text-transform:uppercase;letter-spacing:2px">' +
-          '<button data-a="login" style="' + pill + '">Log in</button><div data-m style="margin-top:6px;color:#ff8a9a;min-height:1em"></div>' +
-          '<div style="opacity:.75">No account? <a href="' + HUB + '" target="_blank" rel="noopener" style="color:#ffcc33">Sign up on Pixel Pantry</a></div>';
+        inner = '<b style="color:' + TH.accent + '">LOG IN TO PIXEL PANTRY</b><div style="margin:6px 0 8px;opacity:.8">Keep your progress on any device.</div>' +
+          '<input data-i="u" maxlength="14" placeholder="Username" autocomplete="username" style="' + inp + '">' +
+          '<input data-i="c" maxlength="9" placeholder="8-character code" autocomplete="current-password" style="' + inp + ';text-transform:uppercase;letter-spacing:2px">' +
+          '<button data-a="login" style="' + pill + '">Log in</button><div data-m style="margin-top:6px;color:#e8344e;min-height:1em"></div>' +
+          '<div style="opacity:.75">No account? <a href="' + HUB + '" target="_blank" rel="noopener" style="color:' + TH.accent + '">Sign up on Pixel Pantry</a></div>';
       }
-      html += '<div style="margin-top:8px;width:230px;background:#15142a;border:2px solid #fff;border-radius:10px;padding:12px;box-shadow:4px 4px 0 #000">' + inner + '</div>';
+      html += '<div style="margin:8px 0;width:240px;padding:12px;' + TH.panel + (/right/.test(TH.pos) ? ';align-self:flex-end' : '') + '">' + inner + '</div>';
     }
     box.innerHTML = html;
-    box.style.display = 'flex'; box.style.flexDirection = 'column-reverse';
+    box.style.flexDirection = TH.up ? 'column-reverse' : 'column';
+    placeUI();
     box.onclick = function (e) {
       var b = e.target.closest('[data-a]'); if (!b) return;
       var a = b.getAttribute('data-a');
@@ -195,6 +218,14 @@
       }
     };
   }
+  function loadingUp() {
+    if (!TH.wait) return false;
+    var w = document.querySelector(TH.wait);
+    if (!w || w.hidden) return false;
+    var cs = getComputedStyle(w);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
+  }
+  function placeUI() { if (box) box.style.display = loadingUp() ? 'none' : 'flex'; }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drawUI); else drawUI();
 
   start();
