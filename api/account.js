@@ -2,8 +2,10 @@
 // Storage: Upstash Redis (connected through Vercel). No emails, no passwords stored in plain text.
 const crypto = require('crypto');
 
-const DB_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const DB_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// find the Upstash keys Vercel added, even if they have a custom prefix (like STORAGE_KV_REST_API_URL)
+const envEnd = sfx => { const k = Object.keys(process.env).find(n => n.endsWith(sfx) && !/READ_ONLY/.test(n)); return k ? process.env[k] : undefined; };
+const DB_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || envEnd('KV_REST_API_URL') || envEnd('REDIS_REST_URL');
+const DB_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || envEnd('KV_REST_API_TOKEN') || envEnd('REDIS_REST_TOKEN');
 
 const GAMES = ['pantry', 'testsubject', 'reelluck', 'megaworm', 'fusionbowl', 'calciumking'];
 const NAME_RE = /^[A-Za-z0-9_]{3,14}$/;           // usernames: 3 to 14 characters
@@ -51,7 +53,7 @@ module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
-  if (req.method === 'GET') return res.json({ service: 'Pixel Pantry accounts', database: !!(DB_URL && DB_TOKEN) });
+  if (req.method === 'GET') return res.json({ service: 'Pixel Pantry accounts', database: !!(DB_URL && DB_TOKEN), keysFound: Object.keys(process.env).filter(n => /KV_|REDIS|UPSTASH/.test(n)).map(n => n.replace(/(URL|TOKEN)$/, '$1')) });
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   if (!DB_URL || !DB_TOKEN) return res.status(503).json({ error: 'Accounts are not set up yet (no database connected).' });
 
