@@ -53,7 +53,7 @@ module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
-  if (req.method === 'GET') return res.json({ service: 'Pixel Pantry accounts', database: !!(DB_URL && DB_TOKEN), keysFound: Object.keys(process.env).filter(n => /KV_|REDIS|UPSTASH/.test(n)).map(n => n.replace(/(URL|TOKEN)$/, '$1')) });
+  if (req.method === 'GET') return res.json({ service: 'Pixel Pantry accounts', database: !!(DB_URL && DB_TOKEN) });
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
   if (!DB_URL || !DB_TOKEN) return res.status(503).json({ error: 'Accounts are not set up yet (no database connected).' });
 
