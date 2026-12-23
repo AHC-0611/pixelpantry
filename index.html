@@ -179,6 +179,9 @@ button{font:inherit;cursor:pointer}
 .bbox,.hbox{width:min(600px,100%);border-color:var(--gold)}
 .bbox p{font-size:12px;line-height:1.8;color:#e0def0;margin-bottom:12px}
 .bbox .nx{color:#7fe3ff;font-weight:bold;word-break:break-all}
+.vlist{list-style:none;margin:-4px 0 12px;padding:0;font-size:11px;line-height:1.9}
+.vlist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #2c2a4d}
+.vlist b{color:var(--gold)}.vlist span{color:#7fe3ff;word-break:break-all;text-align:right}
 .brow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
 .sbtn{font-family:'Press Start 2P',monospace;font-size:9px;padding:10px 12px;background:var(--gold);color:#000;border:2px solid #000;box-shadow:3px 3px 0 #000}
 .sbtn.alt{background:#fff}
@@ -357,6 +360,8 @@ footer{text-align:center;margin-top:60px;font-size:10px;color:#55537a}
   <div class="box bbox"><h2>HELLO PLAYER! <button class="x" data-close>X</button></h2>
     <p>If Pixel Pantry gets blocked, the next one will be at this link:<br><span class="nx" id="blkNext"></span></p>
     <p>If <b id="blkV2">v2</b> gets blocked, try <b id="blkV3">v3</b>, and so on.</p>
+    <p><b>Every game works the same way.</b> If a game gets blocked, add the next number to its name:</p>
+    <ul class="vlist" id="blkGames"></ul>
     <p><b>To keep your stuff:</b> make an account (or log in). Everything saves to it by itself. When you open a new version, press <b>☁ LOG IN</b>, type your username and your 8-character code, and all your progress comes back.</p>
     <div class="brow"><button class="sbtn alt" data-open="help">HOW LOGINS WORK</button><button class="sbtn alt" id="blkAcct" data-open="acct">SIGN UP / LOG IN</button><button class="sbtn" data-close>PLAY</button></div>
   </div>
@@ -866,7 +871,9 @@ acctButton();
 const PP_HOST=(()=>{const m=location.hostname.match(/^pixelpantry(?:v(\d+))?\.vercel\.app$/i);return{n:m&&m[1]?+m[1]:1}})();
 const ppURL=n=>"https://pixelpantry"+(n>1?"v"+n:"")+".vercel.app/";
 function showBlockNote(){document.getElementById("blkNext").textContent=ppURL(PP_HOST.n+1);document.getElementById("blkV2").textContent="v"+(PP_HOST.n+1);document.getElementById("blkV3").textContent="v"+(PP_HOST.n+2);
-  document.getElementById("blkAcct").hidden=!!(window.PP&&PP.status==="in");document.getElementById("mBlock").classList.add("open")}
+  document.getElementById("blkAcct").hidden=!!(window.PP&&PP.status==="in");
+  const GB={testsubject:"testsubject",reelluck:"reelluck",megaworm:"megaworm",fusionbowl:"fusionfootbowl",calciumking:"calciumking"};
+  document.getElementById("blkGames").innerHTML=GAMES.filter(g=>GB[g.id]).map(g=>`<li><b>${g.name}</b><span>${GB[g.id]}v${PP_HOST.n+1}.vercel.app</span></li>`).join("");document.getElementById("mBlock").classList.add("open")}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(!o)return;document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open"));
   const w=o.dataset.open;if(w==="help")document.getElementById("mHelp").classList.add("open");else if(w==="block")showBlockNote();else if(w==="acct"){renderAcct();document.getElementById("mAcct").classList.add("open")}});
 
