@@ -770,21 +770,21 @@ function burst(x,y,col,n){
 const LIVE5=["testsubject","reelluck","megaworm","fusionbowl","calciumking"];
 const nPlayed=()=>LIVE5.filter(id=>S.played[id]).length;
 const QUESTS=[
- {id:"welcome",ic:"👋",name:"Welcome In",desc:"Visit the Pixel Pantry",game:"reelluck",code:"PANTRYCOINS",prize:"$1,000 to spend",how:"Shop → Codes",check:()=>[1,1]},
- {id:"firstbite",ic:"🍴",name:"First Bite",desc:"Play any game",game:"megaworm",code:"GOLDWORM",prize:"Golden worm skin",how:"Home screen → Codes",check:()=>[Math.min(nPlayed(),1),1]},
- {id:"dressup",ic:"👕",name:"Dress Up",desc:"Change anything on your character",game:"testsubject",code:"CUBEHEAD",prize:"Orange cube hat",how:"Hats → type the code",check:()=>[S.customized?1:0,1]},
- {id:"taste",ic:"🧁",name:"Taste Tester",desc:"Play 3 different games",game:"fusionbowl",code:"PIXELPANTRY",prize:"Pixel Pete (99 catch WR)",how:"Have a code? box",check:()=>[Math.min(nPlayed(),3),3]},
- {id:"lvl2",ic:"⭐",name:"Moving Up",desc:"Reach level 2",game:"calciumking",code:"GOLDSKULL",prize:"Golden skull",how:"Press 0 in game",check:()=>[Math.min(levelInfo(S.xp).lv,2)-1,1]},
- {id:"streak2",ic:"📅",name:"Coming Back",desc:"Visit 2 days in a row",game:"reelluck",code:"PANTRYDUCK",prize:"A Rubber Duck King on your line",how:"Shop → Codes",check:()=>[Math.min(S.streak,2),2]},
- {id:"artist",ic:"🎨",name:"Pixel Artist",desc:"Draw your own character and use it",game:"calciumking",code:"PANTRYFEAST",prize:"+15 bones while playing",how:"Press 0 in game",check:()=>[S.drew?1:0,1]},
- {id:"full",ic:"🧺",name:"Full Pantry",desc:"Play all 5 games",game:"megaworm",code:"LAVAWORM",prize:"Lava worm skin",how:"Home screen → Codes",check:()=>[nPlayed(),5]},
- {id:"lvl4",ic:"🌟",name:"Regular",desc:"Reach level 4",game:"testsubject",code:"PANTRYCHEF",prize:"Chef hat",how:"Hats → type the code",check:()=>[Math.min(levelInfo(S.xp).lv,4)-1,3]},
- {id:"collector",ic:"🗝️",name:"Collector",desc:"Claim 5 codes",game:"testsubject",code:"PROPELLER",prize:"Propeller cap",how:"Hats → type the code",check:()=>[Math.min(nClaim(),5),5]},
- {id:"streak3",ic:"🔥",name:"On a Roll",desc:"Visit 3 days in a row",game:"megaworm",code:"MINTWORM",prize:"Mint worm skin",how:"Home screen → Codes",check:()=>[Math.min(S.streak,3),3]},
- {id:"lvl5",ic:"🔮",secret:true,name:"Dig Deeper",desc:"Reach level 5",game:"megaworm",code:"SECRETWORLD",prize:"SECRET WORLD: The Pixel Pantry",how:"Home screen → Codes",check:()=>[Math.min(levelInfo(S.xp).lv,5)-1,4]},
- {id:"superfan",ic:"🔮",secret:true,name:"Superfan",desc:"Play games 15 times",game:"reelluck",code:"PIXELPOND",prize:"SECRET SPOT: Pixel Pond + 7 new fish",how:"Shop → Codes",check:()=>[Math.min(totalPlays(),15),15]},
- {id:"explorer",ic:"🔮",secret:true,name:"Explorer",desc:"Play all 5 games 3 times each",game:"calciumking",code:"BONEVAULT",prize:"SECRET LEVEL: The Bone Vault + diamond skull",how:"Press 0 while playing",check:()=>[LIVE5.reduce((a,id)=>a+Math.min(S.played[id]||0,3),0),15]},
- {id:"lvl7",ic:"🔮",secret:true,name:"Vault Breaker",desc:"Reach level 7",game:"testsubject",code:"VAULTKEY",prize:"SECRET LEVEL: The Vault + golden crown",how:"Hats → type the code, then Chapters",check:()=>[Math.min(levelInfo(S.xp).lv,7)-1,6]},
+ {id:"welcome",ic:"👋",name:"Welcome In",desc:"Visit the Pixel Pantry",game:"reelluck",code:"V4Q2BH3J",prize:"$1,000 to spend",how:"Shop → Codes",check:()=>[1,1]},
+ {id:"firstbite",ic:"🍴",name:"First Bite",desc:"Play any game",game:"megaworm",code:"RW7WZ9R3",prize:"Golden worm skin",how:"Home screen → Codes",check:()=>[Math.min(nPlayed(),1),1]},
+ {id:"dressup",ic:"👕",name:"Dress Up",desc:"Change anything on your character",game:"testsubject",code:"FPP2S3Z7",prize:"Orange cube hat",how:"Hats → type the code",check:()=>[S.customized?1:0,1]},
+ {id:"taste",ic:"🧁",name:"Taste Tester",desc:"Play 3 different games",game:"fusionbowl",code:"QE77JPD4",prize:"Pixel Pete (99 catch WR)",how:"Have a code? box",check:()=>[Math.min(nPlayed(),3),3]},
+ {id:"lvl2",ic:"⭐",name:"Moving Up",desc:"Reach level 2",game:"calciumking",code:"U7A83UBD",prize:"Golden skull",how:"Press 0 in game",check:()=>[Math.min(levelInfo(S.xp).lv,2)-1,1]},
+ {id:"streak2",ic:"📅",name:"Coming Back",desc:"Visit 2 days in a row",game:"reelluck",code:"AUR9E5X2",prize:"A Rubber Duck King on your line",how:"Shop → Codes",check:()=>[Math.min(S.streak,2),2]},
+ {id:"artist",ic:"🎨",name:"Pixel Artist",desc:"Draw your own character and use it",game:"calciumking",code:"W2P5Y2BU",prize:"+15 bones while playing",how:"Press 0 in game",check:()=>[S.drew?1:0,1]},
+ {id:"full",ic:"🧺",name:"Full Pantry",desc:"Play all 5 games",game:"megaworm",code:"AN75AD8Y",prize:"Lava worm skin",how:"Home screen → Codes",check:()=>[nPlayed(),5]},
+ {id:"lvl4",ic:"🌟",name:"Regular",desc:"Reach level 4",game:"testsubject",code:"JA696VFA",prize:"Chef hat",how:"Hats → type the code",check:()=>[Math.min(levelInfo(S.xp).lv,4)-1,3]},
+ {id:"collector",ic:"🗝️",name:"Collector",desc:"Claim 5 codes",game:"testsubject",code:"PXY595A8",prize:"Propeller cap",how:"Hats → type the code",check:()=>[Math.min(nClaim(),5),5]},
+ {id:"streak3",ic:"🔥",name:"On a Roll",desc:"Visit 3 days in a row",game:"megaworm",code:"ZKV7B32F",prize:"Mint worm skin",how:"Home screen → Codes",check:()=>[Math.min(S.streak,3),3]},
+ {id:"lvl5",ic:"🔮",secret:true,name:"Dig Deeper",desc:"Reach level 5",game:"megaworm",code:"XX8X98F5",prize:"SECRET WORLD: The Pixel Pantry",how:"Home screen → Codes",check:()=>[Math.min(levelInfo(S.xp).lv,5)-1,4]},
+ {id:"superfan",ic:"🔮",secret:true,name:"Superfan",desc:"Play games 15 times",game:"reelluck",code:"SP5SR5P5",prize:"SECRET SPOT: Pixel Pond + 7 new fish",how:"Shop → Codes",check:()=>[Math.min(totalPlays(),15),15]},
+ {id:"explorer",ic:"🔮",secret:true,name:"Explorer",desc:"Play all 5 games 3 times each",game:"calciumking",code:"Q42T48AV",prize:"SECRET LEVEL: The Bone Vault + diamond skull",how:"Press 0 while playing",check:()=>[LIVE5.reduce((a,id)=>a+Math.min(S.played[id]||0,3),0),15]},
+ {id:"lvl7",ic:"🔮",secret:true,name:"Vault Breaker",desc:"Reach level 7",game:"testsubject",code:"NA2PB59M",prize:"SECRET LEVEL: The Vault + golden crown",how:"Hats → type the code, then Chapters",check:()=>[Math.min(levelInfo(S.xp).lv,7)-1,6]},
 ];
 const nClaim=()=>Object.keys(S.claimed||{}).length;
 const totalPlays=()=>Object.values(S.played).reduce((a,b)=>a+b,0);
