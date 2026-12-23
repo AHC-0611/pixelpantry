@@ -175,6 +175,8 @@ button{font:inherit;cursor:pointer}
 .qprog i em{position:absolute;inset:0;right:auto;background:var(--gc)}
 .quest.ready{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,204,51,.25)}
 .quest.claimed{border-color:#4caf50}
+.quest.secret{background:linear-gradient(90deg,#2a1d4a,var(--panel2))}
+.quest .stag{display:inline-block;font-size:8px;background:#b46bff;color:#fff;padding:2px 5px;margin-left:6px;vertical-align:middle}
 .claim{font-family:'Press Start 2P',monospace;font-size:9px;padding:10px;background:var(--gold);color:#000;border:2px solid #000;box-shadow:3px 3px 0 #000;animation:pulse 1s infinite}
 .qlock{font-size:9px;color:var(--dim)}
 .codechip{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
@@ -182,6 +184,24 @@ button{font:inherit;cursor:pointer}
 .codechip div{display:flex;gap:6px}
 .codechip button,.codechip a{font-size:9px;padding:5px 8px;background:none;border:2px solid #3a3766;color:#fff;text-decoration:none}
 .codechip button:hover,.codechip a:hover{border-color:var(--gc)}
+.ptitle{font-size:8px;color:#fff;opacity:.75;margin-top:4px;letter-spacing:1px}
+.rew{margin-top:18px;padding-top:16px;border-top:2px dashed #3a3766}
+.rew h3{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--gold);margin-bottom:14px}
+.rew .opt{font-size:9px}
+.opt.lock::after{content:attr(data-lv)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.badge2{background:#000;border:2px solid #2c2a4d;padding:8px 4px;text-align:center;opacity:.4}
+.badge2 span{display:block;font-size:22px;filter:grayscale(1)}
+.badge2 i{display:block;font-style:normal;font-size:7px;color:var(--dim);margin-top:5px;line-height:1.4}
+.badge2.got{opacity:1;border-color:var(--gold);box-shadow:0 0 10px rgba(255,204,51,.25)}
+.badge2.got span{filter:none}
+canvas.fr-gold{border:3px solid #ffcc33!important;box-shadow:0 0 0 2px #b3401a,0 0 12px rgba(255,204,51,.6)}
+canvas.fr-rainbow{border:3px solid transparent!important;background:linear-gradient(var(--panel2),var(--panel2)) padding-box,linear-gradient(90deg,#e8344e,#ff6a1a,#ffcc33,#4caf50,#2f8fd8,#b46bff,#e8344e) border-box!important;background-size:100% 100%,300% 100%!important;animation:rainb 2s linear infinite}
+@keyframes rainb{to{background-position:0 0,300% 0}}
+canvas.fr-fire{border:3px solid #ff6a1a!important;animation:fire .6s ease-in-out infinite alternate}
+@keyframes fire{from{box-shadow:0 -2px 8px #ff6a1a,0 0 0 2px #e8344e}to{box-shadow:0 -6px 16px #ffcc33,0 0 0 2px #ff6a1a}}
+canvas.fr-diamond{border:3px solid #bff6ff!important;box-shadow:0 0 0 2px #5ac8e8,0 0 18px rgba(191,246,255,.8);animation:dia 1.5s ease-in-out infinite alternate}
+@keyframes dia{to{box-shadow:0 0 0 2px #fff,0 0 26px rgba(191,246,255,1)}}
 .unl{font-size:10px;color:var(--dim);line-height:1.8;margin-top:10px}
 
 /* ---------- toast + burst ---------- */
@@ -223,7 +243,7 @@ footer{text-align:center;margin-top:60px;font-size:10px;color:#55537a}
     <button class="player" id="openProfile" aria-label="Open your profile">
       <canvas id="miniAv" width="16" height="16"></canvas>
       <div class="pinfo">
-        <div class="pname" id="pname">PLAYER</div>
+        <div class="pname" id="pname">PLAYER</div><div class="ptitle" id="ptitle">NEW SNACKER</div>
         <div class="plvl" id="plvl">LEVEL 1</div>
         <div class="xpbar"><div class="xpfill" id="xpfill"></div></div>
       </div>
@@ -283,6 +303,12 @@ footer{text-align:center;margin-top:60px;font-size:10px;color:#55537a}
         </div>
         <div class="field"><label>SITE COLOR</label><div class="opts" id="oTheme"></div></div>
       </div>
+    </div>
+    <div class="rew">
+      <h3>🎖 PANTRY REWARDS</h3>
+      <div class="field"><label>TITLE (SHOWN UNDER YOUR NAME)</label><div class="opts" id="oTitle"></div></div>
+      <div class="field"><label>AVATAR FRAME</label><div class="opts" id="oFrame"></div></div>
+      <div class="field"><label>BADGES · ONE FOR EVERY CODE YOU CLAIM</label><div class="badges" id="badges"></div></div>
     </div>
   </div>
 </div>
@@ -647,6 +673,7 @@ function openProfile(){
     document.getElementById("tabDraw").hidden=!S.useCustom;document.getElementById("tabBuild").hidden=!!S.useCustom;
     if(S.useCustom){grid16=(S.draft||S.custom).slice();renderPal();drawEd();updateUseBtn()}
   }
+  rewardRow("oTitle",TITLES,"title");rewardRow("oFrame",FRAMES,"frame");renderBadges();
   optRow("oSkin",SKINS,"skin");optRow("oShirt",SHIRTS,"shirt");optRow("oHat",HATS,"hat");optRow("oEyes",EYES,"eyes");optRow("oTheme",THEMES,"theme");
   const L=levelInfo(S.xp),nxt=[...HATS,...EYES].filter(h=>h[1]>L.lv).sort((a,b)=>a[1]-b[1])[0];
   document.getElementById("unlockInfo").innerHTML=`LEVEL ${L.lv}<br>TOTAL XP: ${S.xp}<br>${nxt?`NEXT UNLOCK: ${nxt[0]} AT LV ${nxt[1]}`:"EVERYTHING UNLOCKED!"}`;
@@ -687,20 +714,41 @@ const QUESTS=[
  {id:"artist",ic:"🎨",name:"Pixel Artist",desc:"Draw your own character and use it",game:"calciumking",code:"PANTRYFEAST",prize:"+15 bones while playing",how:"Press 0 in game",check:()=>[S.drew?1:0,1]},
  {id:"full",ic:"🧺",name:"Full Pantry",desc:"Play all 5 games",game:"megaworm",code:"LAVAWORM",prize:"Lava worm skin",how:"Home screen → Codes",check:()=>[nPlayed(),5]},
  {id:"lvl4",ic:"🌟",name:"Regular",desc:"Reach level 4",game:"testsubject",code:"PANTRYCHEF",prize:"Chef hat",how:"Hats → type the code",check:()=>[Math.min(levelInfo(S.xp).lv,4)-1,3]},
+ {id:"collector",ic:"🗝️",name:"Collector",desc:"Claim 5 codes",game:"testsubject",code:"PROPELLER",prize:"Propeller cap",how:"Hats → type the code",check:()=>[Math.min(nClaim(),5),5]},
+ {id:"streak3",ic:"🔥",name:"On a Roll",desc:"Visit 3 days in a row",game:"megaworm",code:"MINTWORM",prize:"Mint worm skin",how:"Home screen → Codes",check:()=>[Math.min(S.streak,3),3]},
+ {id:"lvl5",ic:"🔮",secret:true,name:"Dig Deeper",desc:"Reach level 5",game:"megaworm",code:"SECRETWORLD",prize:"SECRET WORLD: The Pixel Pantry",how:"Home screen → Codes",check:()=>[Math.min(levelInfo(S.xp).lv,5)-1,4]},
+ {id:"superfan",ic:"🔮",secret:true,name:"Superfan",desc:"Play games 15 times",game:"reelluck",code:"PIXELPOND",prize:"SECRET SPOT: Pixel Pond + 7 new fish",how:"Shop → Codes",check:()=>[Math.min(totalPlays(),15),15]},
+ {id:"explorer",ic:"🔮",secret:true,name:"Explorer",desc:"Play all 5 games 3 times each",game:"calciumking",code:"BONEVAULT",prize:"SECRET LEVEL: The Bone Vault + diamond skull",how:"Press 0 while playing",check:()=>[LIVE5.reduce((a,id)=>a+Math.min(S.played[id]||0,3),0),15]},
+ {id:"lvl7",ic:"🔮",secret:true,name:"Vault Breaker",desc:"Reach level 7",game:"testsubject",code:"VAULTKEY",prize:"SECRET LEVEL: The Vault + golden crown",how:"Hats → type the code, then Chapters",check:()=>[Math.min(levelInfo(S.xp).lv,7)-1,6]},
 ];
+const nClaim=()=>Object.keys(S.claimed||{}).length;
+const totalPlays=()=>Object.values(S.played).reduce((a,b)=>a+b,0);
+const secretClaim=()=>QUESTS.filter(q=>q.secret&&(S.claimed||{})[q.id]).length;
 const qDone=q=>{const [a,b]=q.check();return a>=b};
+const lvNow=()=>levelInfo(S.xp).lv;
+const TITLES=[["NEW SNACKER",()=>true,"Start here"],["SNACK SCOUT",()=>nClaim()>=3,"Claim 3 codes"],["PANTRY REGULAR",()=>nClaim()>=6,"Claim 6 codes"],["SECRET FINDER",()=>secretClaim()>=1,"Claim a secret level code"],["TASTE MASTER",()=>nClaim()>=10,"Claim 10 codes"],["HEAD CHEF",()=>nClaim()>=QUESTS.length,"Claim every code"]];
+const FRAMES=[["NONE",()=>true,""],["GOLD",()=>lvNow()>=3,"Reach level 3"],["RAINBOW",()=>nClaim()>=5,"Claim 5 codes"],["FIRE",()=>lvNow()>=6,"Reach level 6"],["DIAMOND",()=>nClaim()>=QUESTS.length,"Claim every code"]];
+function applyRewards(){const t=TITLES[S.title|0]||TITLES[0],f=FRAMES[S.frame|0]||FRAMES[0];
+  const tt=document.getElementById("ptitle");if(tt)tt.textContent=(t[1]()?t:TITLES[0])[0];
+  const fr=(f[1]()?f[0]:"NONE").toLowerCase();["miniAv","bigAv"].forEach(id=>{const c=document.getElementById(id);c.className="fr-"+fr})}
+function rewardRow(elId,list,key){const box=document.getElementById(elId);box.innerHTML="";
+  list.forEach(([n,ok,how],i)=>{const b=document.createElement("button"),open=ok();b.className="opt"+((S[key]|0)===i?" sel":"")+(open?"":" lock");b.textContent=n;b.dataset.lv="🔒";b.title=open?n:how;
+    b.onclick=()=>{if(!open){toast("LOCKED",how);return}S[key]=i;save();applyRewards();openProfile()};box.appendChild(b)})}
+function renderBadges(){document.getElementById("badges").innerHTML=QUESTS.map(q=>{const g=(S.claimed||{})[q.id];return `<div class="badge2 ${g?"got":""}" title="${q.name}${g?"":" (locked)"}"><span>${g?q.ic:"?"}</span><i>${q.name.toUpperCase()}</i></div>`}).join("")}
+function rewardToasts(){S.rseen=S.rseen||[];[...TITLES.map(t=>["title",t]),...FRAMES.map(f=>["frame",f])].forEach(([k,r])=>{const id=k+":"+r[0];if(r[2]&&r[1]()&&!S.rseen.includes(id)){S.rseen.push(id);save();toast("🎖 NEW "+k.toUpperCase()+"!",`${r[0]} · equip it in your profile`)}})}
 function checkQuests(){
   S.qnote=S.qnote||[];S.claimed=S.claimed||{};let ready=0;
   QUESTS.forEach(q=>{if(qDone(q)){if(!S.claimed[q.id])ready++;if(!S.qnote.includes(q.id)){S.qnote.push(q.id);save();if(q.id!=="welcome")toast("📜 QUEST COMPLETE!",`${q.name} · claim your code in Quests`)}}});
   const b=document.getElementById("qbadge");b.hidden=!ready;b.textContent=ready;
+  rewardToasts();applyRewards();
 }
 function renderQuests(){
   S.claimed=S.claimed||{};
   document.getElementById("questList").innerHTML=QUESTS.map(q=>{const g=GAMES.find(x=>x.id===q.game),[a,b]=q.check(),done=a>=b,cl=S.claimed[q.id];
     const right=cl?`<div class="codechip"><code>${q.code}</code><div><button data-copy="${q.code}">COPY</button><a href="${g.url}" target="_blank" rel="noopener">OPEN ${g.name.toUpperCase()} ↗</a></div></div>`
       :done?`<button class="claim" data-claim="${q.id}">CLAIM CODE</button>`:`<span class="qlock">🔒 LOCKED</span>`;
-    return `<div class="quest ${cl?"claimed":done?"ready":""}" style="--gc:${g.color}"><div class="qi">${q.ic}</div>
-      <div><b>${q.name}</b><span class="qd">${q.desc}</span>
+    return `<div class="quest ${cl?"claimed":done?"ready":""}${q.secret?" secret":""}" style="--gc:${g.color}"><div class="qi">${q.ic}</div>
+      <div><b>${q.name}${q.secret?'<span class="stag">SECRET</span>':""}</b><span class="qd">${q.desc}</span>
         ${cl?"":`<div class="qprog"><i><em style="width:${Math.min(1,a/b)*100}%"></em></i>${Math.min(a,b)}/${b}</div>`}
         <div class="qr">🎁 ${g.name}: ${q.prize}${cl?` · ${q.how}`:""}</div></div>${right}</div>`}).join("");
 }
