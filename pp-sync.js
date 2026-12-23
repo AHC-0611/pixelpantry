@@ -8,7 +8,9 @@
   var GAME = SCR.getAttribute('data-game');
   var SHOW_UI = SCR.getAttribute('data-ui') !== '0';
   var BASE = new URL(SCR.src, location.href).origin;
-  var HUB = 'https://pixelpantry.vercel.app';
+  // link back to the Pixel Pantry (a game on its v2/v3 site links to Pixel Pantry v2/v3)
+  var VN = (location.hostname.match(/v(\d+)\.vercel\.app$/i) || [])[1];
+  var HUB = 'https://pixelpantry' + (VN && +VN > 1 ? 'v' + VN : '') + '.vercel.app/';
   // which saved keys belong to each game
   var PFX = {
     pantry: ['pixelpantry_'], testsubject: ['trollparkour'], reelluck: ['reel-luck'],
@@ -160,9 +162,10 @@
       ['keydown', 'keyup', 'keypress', 'mousedown', 'pointerdown', 'click', 'wheel'].forEach(function (t) { box.addEventListener(t, function (e) { e.stopPropagation(); }); });
       document.body.appendChild(box);
     }
-    var pill = 'background:#15142a;border:2px solid #ffcc33;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;box-shadow:3px 3px 0 #000;font:inherit';
+    var pill = 'background:#15142a;border:2px solid #ffcc33;color:#fff;border-radius:8px;padding:0 10px;height:32px;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;box-shadow:3px 3px 0 #000;font:inherit;white-space:nowrap';
     var label = status === 'in' ? '🫙 ' + esc(user) + (lastSaved ? ' · saved' : '') : status === 'checking' ? '🫙 …' : status === 'offline' ? '🫙 offline' : '🫙 Log in';
-    var html = '<button data-a="toggle" style="' + pill + '">' + label + '</button>';
+    var html = '<div style="display:flex;gap:6px;align-items:center"><a href="' + HUB + '" title="Back to all the games" style="' + pill + ';text-decoration:none;display:inline-block">⬅ Pixel Pantry</a>' +
+      '<button data-a="toggle" style="' + pill + '">' + label + '</button></div>';
     if (open) {
       var inner;
       if (status === 'in') {
