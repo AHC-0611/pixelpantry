@@ -4,6 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pixel Pantry</title>
+<meta name="description" content="Free browser games in one place. Play Test Subject, Reel Luck, Mega Worm, Fusion Bowl and Calcium King, level up, finish quests and unlock secret codes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixel Pantry">
+<meta property="og:title" content="Pixel Pantry">
+<meta property="og:description" content="Free browser games in one place. Play Test Subject, Reel Luck, Mega Worm, Fusion Bowl and Calcium King, level up, finish quests and unlock secret codes.">
+<meta property="og:url" content="https://pixelpantry.vercel.app/">
+<meta property="og:image" content="https://pixelpantry.vercel.app/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pixel Pantry">
+<meta name="twitter:description" content="Free browser games in one place. Play Test Subject, Reel Luck, Mega Worm, Fusion Bowl and Calcium King, level up, finish quests and unlock secret codes.">
+<meta name="twitter:image" content="https://pixelpantry.vercel.app/preview.jpg">
+<meta name="theme-color" content="#0e0e1e">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" href="images/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="images/favicon-16.png" type="image/png" sizes="16x16">
@@ -881,5 +895,149 @@ function startSite(){
   try{if(!sessionStorage.getItem("pp_note")){sessionStorage.setItem("pp_note","1");setTimeout(showBlockNote,800)}}catch(e){}renderCards();updateHud();setTimeout(()=>{daily();checkAwards()},700)}
 updateHud();
 </script>
+
+
+
+
+<!--pppad-->
+<script>
+window.PPPAD_CFG={theme:{accent:'#ffd23b'},menu:function(){return true},cursorBtn:null};
+</script>
+<script>
+/* Pixel Pantry touch + controller kit. Each game sets window.PPPAD_CFG first. */
+(function(){
+var C=window.PPPAD_CFG||{};if(window.__pppad)return;window.__pppad=1;
+var TOUCH=matchMedia('(pointer:coarse)').matches||(('ontouchstart' in window)&&navigator.maxTouchPoints>0);
+var T=C.theme||{};var AC=T.accent||'#ffd23b',BG=T.bg||'rgba(10,10,20,.55)',FG=T.fg||'#fff',FONT=T.font||'bold 13px system-ui,sans-serif',RAD=T.radius==null?'50%':T.radius;
+
+function keyOf(code){
+  if(/^Key[A-Z]$/.test(code))return code.slice(3).toLowerCase();
+  if(/^Digit\d$/.test(code))return code.slice(5);
+  var m={Space:' ',Enter:'Enter',Escape:'Escape',Tab:'Tab',ShiftLeft:'Shift',ShiftRight:'Shift',Backspace:'Backspace',
+    ArrowUp:'ArrowUp',ArrowDown:'ArrowDown',ArrowLeft:'ArrowLeft',ArrowRight:'ArrowRight',Comma:',',Period:'.',Slash:'/',Quote:"'",Semicolon:';'};
+  return m[code]||code;
+}
+function fire(type,code,keyOverride){
+  var a=document.activeElement,t=(a&&a!==document.body&&!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))?a:document.body;
+  try{t.dispatchEvent(new KeyboardEvent(type,{key:keyOverride||keyOf(code),code:code,bubbles:true,cancelable:true}))}catch(e){}
+}
+var held={};
+function setKey(src,code,on){ // src lets touch + pad hold the same key without fighting
+  if(!code)return;var s=held[code]||(held[code]={});var was=Object.keys(s).length>0;
+  if(on)s[src]=1;else delete s[src];var now=Object.keys(s).length>0;
+  if(now&&!was)fire('keydown',code);else if(!now&&was)fire('keyup',code);
+}
+function tap(code){fire('keydown',code);setTimeout(function(){fire('keyup',code)},60)}
+window.PPPAD={tap:tap,setKey:setKey,fire:fire,touch:TOUCH};
+
+/* ---------- styles ---------- */
+var st=document.createElement('style');
+st.textContent='#ppt{position:fixed;inset:0;z-index:2147482990;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:none}'+
+'#ppt[hidden]{display:none}#ppt .j{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;background:'+BG+';border:3px solid '+AC+';pointer-events:auto;touch-action:none;opacity:.85}'+
+'#ppt .j i{position:absolute;left:39px;top:39px;width:44px;height:44px;border-radius:50%;background:'+AC+';box-shadow:0 2px 0 rgba(0,0,0,.4)}'+
+'#ppt .bs{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;gap:10px;max-width:220px;justify-content:flex-start;align-items:flex-end}'+
+'#ppt .b{pointer-events:auto;touch-action:none;min-width:58px;height:58px;padding:0 8px;border-radius:'+RAD+';border:3px solid '+AC+';background:'+BG+';color:'+FG+';font:'+FONT+';display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;opacity:.88}'+
+'#ppt .b.big{min-width:76px;height:76px;background:'+AC+';color:'+(T.bigFg||'#111')+'}#ppt .b.sm{min-width:44px;height:44px;font-size:11px}#ppt .b.on{filter:brightness(1.5);transform:scale(.94)}'+
+'#ppt .tb{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:8px}'+
+'#ppcur{position:fixed;left:0;top:0;width:22px;height:22px;z-index:2147483600;pointer-events:none;display:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}'+
+(C.css||'');
+document.head.appendChild(st);
+
+/* ---------- touch UI ---------- */
+var box=null,joyCodes=C.touch&&C.touch.joy;
+function bindBtn(el,b){
+  var pid=null;
+  el.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();pid=e.pointerId;try{el.setPointerCapture(pid)}catch(_){}el.classList.add('on');
+    if(b.fn)b.fn();else if(b.tap)tap(b.code);else setKey('t'+b.code,b.code,true)});
+  var up=function(e){if(e&&pid!=null&&e.pointerId!==pid)return;pid=null;el.classList.remove('on');if(!b.fn&&!b.tap)setKey('t'+b.code,b.code,false)};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);
+  ['pointermove','click','mousedown','touchstart','contextmenu'].forEach(function(t){el.addEventListener(t,function(e){e.stopPropagation();if(t!=='pointermove'&&t!=='touchstart')e.preventDefault()},{passive:false})});
+}
+function buildTouch(){
+  if(box||!C.touch)return;box=document.createElement('div');box.id='ppt';box.hidden=true;
+  var h='';if(joyCodes)h+='<div class="j"><i></i></div>';
+  h+='<div class="bs"></div><div class="tb"></div>';box.innerHTML=h;
+  (C.touch.btns||[]).forEach(function(b){var el=document.createElement('div');el.className='b '+(b.cls||'');el.innerHTML=b.label;b.el=el;
+    (b.top?box.querySelector('.tb'):box.querySelector('.bs')).appendChild(el);bindBtn(el,b)});
+  document.body.appendChild(box);
+  if(joyCodes){var J=box.querySelector('.j'),K=J.querySelector('i'),jp=null,cur={};
+    var setDir=function(x,y){var m=Math.hypot(x,y),want={};
+      if(m>.32){var a=Math.atan2(y,x),s8=Math.round(a/(Math.PI/4));s8=(s8+8)%8; // 0=right,2=down,4=left,6=up
+        if(s8===7||s8===0||s8===1)want.r=1;if(s8>=1&&s8<=3)want.d=1;if(s8>=3&&s8<=5)want.l=1;if(s8>=5&&s8<=7)want.u=1}
+      ['u','d','l','r'].forEach(function(k){if(!!want[k]!==!!cur[k]){setKey('tj',joyCodes[k],!!want[k]);cur[k]=want[k]}})};
+    var mv=function(e){var r=J.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,m=Math.hypot(x,y);if(m>1){x/=m;y/=m}
+      K.style.transform='translate('+(x*42)+'px,'+(y*42)+'px)';setDir(x,y)};
+    J.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();jp=e.pointerId;try{J.setPointerCapture(jp)}catch(_){}mv(e)});
+    J.addEventListener('pointermove',function(e){e.stopPropagation();if(e.pointerId===jp)mv(e)});
+    var end=function(e){if(e.pointerId!==jp)return;jp=null;K.style.transform='';setDir(0,0)};
+    J.addEventListener('pointerup',end);J.addEventListener('pointercancel',end);
+    ['click','mousedown','touchstart','contextmenu'].forEach(function(t){J.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+  }
+}
+function touchTick(){
+  if(!box)return;var on=false;try{on=!C.touch.show||!!C.touch.show()}catch(e){}
+  if(box.hidden===on)box.hidden=!on;
+  if(on)(C.touch.btns||[]).forEach(function(b){if(b.when){var v=true;try{v=!!b.when()}catch(e){}b.el.style.display=v?'':'none'}});
+}
+
+/* ---------- controller ---------- */
+var forceCur=false,cursor=null,cx=innerWidth/2,cy=innerHeight/2,curShown=0,lastBtn=[],padSeen=false;
+function showCursor(){if(!cursor){cursor=document.createElement('div');cursor.id='ppcur';
+  cursor.innerHTML='<svg viewBox="0 0 22 22" width="22" height="22"><path d="M2 2 L2 18 L7 13.5 L10.5 20.5 L13.5 19 L10 12 L17 12 Z" fill="'+AC+'" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg>';document.body.appendChild(cursor)}
+  cursor.style.display='block';cursor.style.transform='translate('+(cx-2)+'px,'+(cy-2)+'px)'}
+function hideCursor(){if(cursor)cursor.style.display='none'}
+addEventListener('mousemove',function(e){if(e.isTrusted&&e.movementX|e.movementY)curShown=0},true);
+function clickAt(x,y){var el=document.elementFromPoint(x,y);if(!el||el===cursor)return;
+  var o={bubbles:true,cancelable:true,clientX:x,clientY:y,button:0,buttons:1,pointerId:9,pointerType:'mouse',isPrimary:true,view:window};
+  try{el.dispatchEvent(new PointerEvent('pointerdown',o))}catch(e){}el.dispatchEvent(new MouseEvent('mousedown',o));
+  o.buttons=0;try{el.dispatchEvent(new PointerEvent('pointerup',o))}catch(e){}el.dispatchEvent(new MouseEvent('mouseup',o));
+  el.dispatchEvent(new MouseEvent('click',o));if(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))el.focus()}
+function scrollAt(x,y,dy){var el=document.elementFromPoint(x,y);while(el&&el!==document.body){var s=getComputedStyle(el);if(/(auto|scroll)/.test(s.overflowY)&&el.scrollHeight>el.clientHeight){el.scrollTop+=dy;return}el=el.parentElement}window.scrollBy(0,dy)}
+var padHeld={};
+function padKey(src,code,on){if(!code)return;var id=src+'|'+code;if(!!padHeld[id]===!!on)return;padHeld[id]=!!on;setKey(src,code,!!on)}
+function releasePad(i){Object.keys(padHeld).forEach(function(k){if(padHeld[k]&&k.indexOf('p'+i+'|')===0){padHeld[k]=false;var q=k.split('|');setKey(q[0],q[1],false)}})}
+var lastT=performance.now();
+function padTick(){
+  var now=performance.now(),dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  var gps=navigator.getGamepads?navigator.getGamepads():[];var any=false;
+  for(var i=0;i<gps.length;i++){var g=gps[i];if(!g||!g.connected)continue;any=true;padSeen=true;
+    var map=(C.pads&&(C.pads[i]||C.pads[0]))||{};var prev=lastBtn[i]||[];var B=g.buttons.map(function(b){return b.pressed||b.value>.5});
+    var ax=g.axes[0]||0,ay=g.axes[1]||0,rx=g.axes[2]||0,ry=g.axes[3]||0;
+    var dU=B[12],dD=B[13],dL=B[14],dR=B[15];
+    var cb=C.cursorBtn===undefined?8:C.cursorBtn;if(i===0&&cb!=null&&B[cb]&&!prev[cb]){forceCur=!forceCur;curShown=forceCur?1:0}
+    var menu=false;try{menu=i===0&&(forceCur||(C.menu&&C.menu()))}catch(e){}
+    var src='p'+i;
+    if(menu){
+      releasePad(i);
+      var sp=900*dt*(B[6]||B[7]?.45:1);if(Math.hypot(ax,ay)>.18){cx=Math.max(0,Math.min(innerWidth-4,cx+ax*Math.abs(ax)*sp*1.4));cy=Math.max(0,Math.min(innerHeight-4,cy+ay*Math.abs(ay)*sp*1.4));curShown=1}
+      if(Math.abs(ry)>.25)scrollAt(cx,cy,ry*700*dt);
+      if(curShown)showCursor();else hideCursor();
+      if(B[0]&&!prev[0]){if(curShown)clickAt(cx,cy);else if(typeof map.menuA==='function')map.menuA();else tap(map.menuA||'Enter')}
+      if(B[1]&&!prev[1])tap(map.menuB||'Escape');
+      if(B[9]&&!prev[9])tap(map.menuStart||'Enter');
+      [[12,'ArrowUp'],[13,'ArrowDown'],[14,'ArrowLeft'],[15,'ArrowRight']].forEach(function(p){if(B[p[0]]&&!prev[p[0]])tap((map.menuDpad&&map.menuDpad[p[0]])||p[1])});
+    }else{
+      hideCursor();
+      var s=map.stick;if(s){var th=.5;
+        padKey(src,s.u,ay<-th||(!map.dpad&&dU));padKey(src,s.d,ay>th||(!map.dpad&&dD));
+        padKey(src,s.l,ax<-th||(!map.dpad&&dL));padKey(src,s.r,ax>th||(!map.dpad&&dR))}
+      var r=map.rstick;if(r){padKey(src,r.l,rx<-.45);padKey(src,r.r,rx>.45);if(r.u)padKey(src,r.u,ry<-.45);if(r.d)padKey(src,r.d,ry>.45)}
+      var btn=map.btn||{};for(var k in btn){var c=btn[k],on=!!B[k];
+        if(typeof c==='function'){if(on&&!prev[k])c(true,g);else if(!on&&prev[k])c(false,g)}
+        else if(Array.isArray(c))c.forEach(function(cc){padKey(src,cc,on)});else padKey(src,c,on)}
+      if(map.dpad)for(var d in map.dpad)padKey(src,map.dpad[d],!!B[d]);
+    }
+    if(C.onPad)try{C.onPad(g,i,B,prev,menu,dt)}catch(e){}
+    lastBtn[i]=B;
+  }
+  if(!any&&padSeen){hideCursor()}
+}
+addEventListener('gamepaddisconnected',function(e){releasePad(e.gamepad.index)});
+function loop(){try{touchTick()}catch(e){}try{padTick()}catch(e){}requestAnimationFrame(loop)}
+function start(){if(TOUCH)buildTouch();if(C.init)try{C.init()}catch(e){}requestAnimationFrame(loop)}
+if(document.body)start();else addEventListener('DOMContentLoaded',start);
+})();
+</script>
+<!--/pppad-->
 </body>
 </html>

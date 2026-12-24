@@ -225,7 +225,12 @@
     var cs = getComputedStyle(w);
     return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
   }
-  function placeUI() { if (box) box.style.display = loadingUp() ? 'none' : 'flex'; }
+  function touchPlaying() { // on phones, get out of the way of the on-screen controls while playing
+    var ids = ['ppt', 'tch'];
+    for (var i = 0; i < ids.length; i++) { var t = document.getElementById(ids[i]); if (t && !t.hidden && getComputedStyle(t).display !== 'none') return true; }
+    return false;
+  }
+  function placeUI() { if (box) box.style.display = (loadingUp() || touchPlaying()) ? 'none' : 'flex'; }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drawUI); else drawUI();
 
   start();
